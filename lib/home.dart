@@ -6,6 +6,9 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    TextEditingController phoneController = TextEditingController();
+    TextEditingController passwordController = TextEditingController();
+
     void signup() {
       Navigator.push(
         context,
@@ -29,6 +32,7 @@ class Home extends StatelessWidget {
                 Image.asset('assets/image/download.png', width: 150),
                 SizedBox(height: 30),
                 TextField(
+                  controller: phoneController,
                   decoration: InputDecoration(
                     hintText: 'Enter your phone',
                     labelText: 'phone',
@@ -40,6 +44,7 @@ class Home extends StatelessWidget {
                 ),
                 SizedBox(height: 20),
                 TextField(
+                  controller: passwordController,
                   decoration: InputDecoration(
                     hintText: 'Enter your password',
                     helperText: 'password',
@@ -69,7 +74,10 @@ class Home extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    onPressed: () {},
+                    onPressed: () {
+                      print(phoneController.text);
+                      print(passwordController.text);
+                    },
                     child: Text('Login'),
                   ),
                 ),
@@ -97,7 +105,7 @@ class Home extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text('donot have an account?'),
+                    Text('Donot have an account?'),
                     TextButton(
                       onPressed: () {
                         signup();
